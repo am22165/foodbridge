@@ -1,0 +1,37 @@
+FOODBRIDGE: SAVE THE PLATE
+ADVANCED CAMPAIGN — HARDER GAMEPLAY UPDATE
+
+This update changes the advanced campaign from a forgiving click-through activity into a resource-management simulation.
+
+Implemented rules
+1. Time is consumed by travel, loading and unloading.
+2. Fuel is consumed according to travel distance; activating the insulated cold box costs fuel.
+3. Vehicle capacity is checked before a pickup. An oversized load cannot be collected.
+4. Freshness is measured from pickup until the load is handed over at the community hub.
+5. If any item in the load exceeds its freshness window, the delivery is rejected and the operation fails.
+6. If the time limit expires or fuel becomes negative, the operation fails.
+7. Several trips may be required. Returning to the hub resets cargo capacity but consumes time and fuel.
+8. Successful deliveries award points based on portions, remaining freshness, fuel and remaining time.
+9. Operations receive a grade from D to S. Failed attempts can be restarted.
+
+How to play
+- Read the operation's time, fuel and capacity limits.
+- For cold-chain operations, decide whether the freshness benefit is worth the fuel cost.
+- Collect only loads that fit the van.
+- Return to the community hub to deliver each load.
+- Keep an eye on the freshness timer shown for cargo already in the van.
+- If the operation fails, restart it and try a different route or load combination.
+
+Testing checklist
+- Attempt to pick up a load that exceeds remaining capacity: the game should block it.
+- Complete a delivery after the time limit: the game should fail the operation.
+- Let a perishable item exceed its freshness window: the hub should reject the cargo.
+- Use the cold box in a cold-chain operation: fuel should decrease and freshness should increase.
+- Complete all pickups and deliveries: the operation should show its grade, points, trip count and total distance.
+
+Scope and limitations
+This is an educational browser-game prototype. Distances, fuel use, freshness windows and food quantities are illustrative game parameters, not real-world logistics estimates. The simulation does not connect to live maps, businesses or food-safety systems.
+
+
+Homepage results dashboard
+The homepage now includes a campaign results panel with total advanced score, operations cleared, best grade, advanced food rescued, and a per-operation result table. Completed operation results are saved in browser localStorage and remain visible after a page refresh on the same browser/device.

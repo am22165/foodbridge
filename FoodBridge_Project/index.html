@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodBridge: Save the Plate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FOODBRIDGE<small>SAVE THE PLATE</small></span></a>
+    <div class="top-note">COMMUNITY FOOD RESCUE · CITY SIMULATION</div>
+    <button id="resetTop" class="button button-ghost">↻ Reset day</button>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">A SMALL ACTION CAN MAKE A BIG DIFFERENCE</p>
+        <h1>Rescue food.<br><span>Share the good.</span></h1>
+        <p class="intro-copy">Collect safe surplus food from local businesses and deliver it to community partners. Complete all three missions to finish today's rescue route.</p>
+        <div class="sdg-tags"><span>SDG 2 · ZERO HUNGER</span><span>SDG 11 · SUSTAINABLE CITIES</span><span>SDG 12 · RESPONSIBLE CONSUMPTION</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="city city-back"></div><div class="city city-front"></div><div class="road"></div><div class="hero-van">🚚</div><div class="hero-leaf">✦</div></div>
+    </section>
+
+    <section class="stats" aria-label="Rescue impact">
+      <article class="stat"><span class="stat-icon">🥗</span><div><small>MEAL PORTIONS DELIVERED</small><strong id="portions">0</strong><em>portions</em></div></article>
+      <article class="stat"><span class="stat-icon">♻️</span><div><small>FOOD RESCUED</small><strong id="weight">0.0</strong><em>kilograms</em></div></article>
+      <article class="stat"><span class="stat-icon">✓</span><div><small>MISSIONS COMPLETED</small><strong id="missionCount">0 / 3</strong><em>pickups delivered</em></div></article>
+    </section>
+
+
+    <section class="results-dashboard" id="resultsDashboard" aria-label="Campaign results">
+      <div class="results-head">
+        <div><p class="eyebrow">YOUR RESCUE RECORD</p><h2>Campaign results</h2>
+          <p class="results-subtitle">Your results are saved in this browser and update as you complete operations.</p>
+        </div>
+        <span class="results-live"><i></i> LIVE RESULTS</span>
+      </div>
+      <div class="results-kpis">
+        <article><small>CAMPAIGN POINTS</small><strong id="homeCampaignScore">0</strong></article>
+        <article><small>OPERATIONS CLEARED</small><strong id="homeOpsCleared">0 / 5</strong></article>
+        <article><small>BEST GRADE</small><strong id="homeBestGrade">—</strong></article>
+        <article><small>ADVANCED FOOD RESCUED</small><strong id="homeFoodKg">0.0 kg</strong></article>
+      </div>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead><tr><th>Operation</th><th>Result</th><th>Score</th><th>Grade</th></tr></thead>
+          <tbody id="homeResultsRows">
+            <tr><td>Rush hour</td><td><span class="result-pending">Not completed</span></td><td>—</td><td>—</td></tr>
+            <tr><td>Cold chain</td><td><span class="result-pending">Not completed</span></td><td>—</td><td>—</td></tr>
+            <tr><td>Capacity</td><td><span class="result-pending">Not completed</span></td><td>—</td><td>—</td></tr>
+            <tr><td>Fuel saver</td><td><span class="result-pending">Not completed</span></td><td>—</td><td>—</td></tr>
+            <tr><td>City master</td><td><span class="result-pending">Not completed</span></td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-footnote">Advanced campaign results are stored locally on this device. Use the campaign reset controls only if you want to start over.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><p class="eyebrow">TODAY'S RESCUE NETWORK</p><h2>Choose your next pickup</h2></div><span class="live"><i></i> LIVE DAY</span></div>
+      <div class="map-card">
+        <div class="map-label">RIVERDALE · LOCAL FOOD NETWORK</div>
+        <div class="map-grid"></div>
+        <div class="river"></div>
+        <div class="road road-one"></div><div class="road road-two"></div>
+        <div class="map-place place-bakery"><span>🥖</span><small>BAKERY</small></div>
+        <div class="map-place place-market"><span>🥕</span><small>MARKET</small></div>
+        <div class="map-place place-cafe"><span>☕</span><small>CAFÉ</small></div>
+        <div class="community"><span>🏠</span><small>COMMUNITY<br>HUB</small></div>
+        <div id="van" class="van" title="Rescue van">🚚</div>
+        <div class="map-legend"><span><i class="legend-dot pickup"></i> Pickup point</span><span><i class="legend-dot hub"></i> Community hub</span></div>
+      </div>
+    </section>
+
+    <section class="missions">
+      <div class="section-heading"><div><p class="eyebrow">AVAILABLE SURPLUS</p><h2>Rescue missions</h2></div><p class="section-hint">Select a mission to send the van.</p></div>
+      <div class="mission-grid">
+        <article class="mission-card" id="card-bakery">
+          <div class="mission-top"><span class="mission-emoji">🥐</span><span class="mission-number">01 / PICKUP</span></div>
+          <h3>Bakery surplus</h3><p>Fresh unsold bakery products ready for collection.</p>
+          <div class="mission-metrics"><span><b>6 kg</b><small>FOOD</small></span><span><b>12</b><small>PORTIONS</small></span></div>
+          <button class="button mission-button" data-mission="bakery">Collect food <span>→</span></button>
+        </article>
+        <article class="mission-card" id="card-market">
+          <div class="mission-top"><span class="mission-emoji">🥕</span><span class="mission-number">02 / PICKUP</span></div>
+          <h3>Market vegetables</h3><p>Surplus vegetables that can be shared with local kitchens.</p>
+          <div class="mission-metrics"><span><b>4 kg</b><small>FOOD</small></span><span><b>8</b><small>PORTIONS</small></span></div>
+          <button class="button mission-button" data-mission="market">Collect food <span>→</span></button>
+        </article>
+        <article class="mission-card" id="card-cafe">
+          <div class="mission-top"><span class="mission-emoji">🥡</span><span class="mission-number">03 / PICKUP</span></div>
+          <h3>Café surplus</h3><p>Suitable unsold food prepared for a community delivery.</p>
+          <div class="mission-metrics"><span><b>3 kg</b><small>FOOD</small></span><span><b>6</b><small>PORTIONS</small></span></div>
+          <button class="button mission-button" data-mission="cafe">Collect food <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="advanced-campaign" id="advancedCampaign">
+      <div class="section-heading"><div><p class="eyebrow">STRATEGY CAMPAIGN · 5 OPERATIONS</p><h2>Advanced rescue operations</h2></div><span class="live"><i></i> ROUTE PLANNER</span></div>
+      <p class="advanced-intro">The basic rescue day is complete. Now manage a delivery fleet: choose pickup order, respect vehicle capacity, conserve fuel, beat the clock and protect food freshness.</p>
+      <div class="adv-levels" aria-label="Campaign levels">
+        <button class="adv-level active" data-level="0">01 <span>Rush hour</span></button><button class="adv-level" data-level="1" disabled>02 <span>Cold chain</span></button><button class="adv-level" data-level="2" disabled>03 <span>Capacity</span></button><button class="adv-level" data-level="3" disabled>04 <span>Fuel saver</span></button><button class="adv-level" data-level="4" disabled>05 <span>City master</span></button>
+      </div>
+      <div class="adv-heading"><div><p class="eyebrow" id="advStageTitle">Operation 1: Rush-hour bakery run</p><h3 id="advStageSub">Three pickups, one short delivery window.</h3></div><span class="adv-progress-label" id="advProgress">0 / 3 delivered</span></div>
+      <div class="adv-rules"><b>MISSION RULES</b><span>Overload = pickup blocked</span><span>Empty fuel or expired timer = failure</span><span>Spoiled cargo = rejected delivery</span><span>Restart to retry and improve your grade</span></div>
+      <div class="adv-stats"><div><small>TIME LEFT</small><b id="advTime">95 min</b></div><div><small>FUEL</small><b id="advFuel">34.0 L</b></div><div><small>VAN LOAD</small><b id="advCargo">0.0 / 8 kg</b></div><div><small>CAMPAIGN SCORE</small><b id="advScore">0</b></div></div>
+      <div class="adv-progress"><span id="advProgressBar"></span></div>
+      <div class="adv-game-grid"><div class="adv-map"><div class="adv-map-grid"></div><div class="adv-map-hub">🏠<small>COMMUNITY HUB</small></div><div id="advMapStops"></div><div id="advVanMarker">🚚</div><span class="adv-map-caption">RIVERDALE DELIVERY NETWORK</span></div><div class="adv-controls"><div class="adv-control-head"><h3>Pickup board</h3><span>Choose your route</span></div><div id="advStops"></div><div class="adv-cold"><label><input id="advCold" type="checkbox"> Activate insulated cold box</label><small id="advColdNote"></small></div><button id="advDeliver" class="button adv-deliver" disabled>Return to community hub ↗</button><button id="advReset" class="button button-ghost adv-reset">↻ Restart operation</button><div class="adv-cargo"><b>Current cargo</b><ul id="advCargoList"><li class="adv-empty">The van is empty.</li></ul></div></div></div>
+      <p id="advStatus" class="adv-status" role="status" aria-live="polite">Choose a pickup.</p>
+      <button id="advNext" class="button adv-next" hidden>Next operation →</button>
+    </section>
+
+    <section id="completion" class="completion" hidden>
+      <div class="completion-icon">🌱</div><div><p class="eyebrow">DAY COMPLETE</p><h2>Every portion counts.</h2><p>You completed all three pickups and delivered <b>26 meal portions</b> from <b>13 kg</b> of surplus food to the community hub.</p></div>
+      <button id="resetComplete" class="button button-dark">Start a new day ↻</button>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card"><p class="eyebrow">WHY IT MATTERS</p><h2>Good food deserves a second chance.</h2><p>FoodBridge is an educational simulation showing how local businesses and community organisations can work together to reduce avoidable food waste and support access to food.</p><div class="impact-line"><span>LOCAL PARTNERS</span><span>SHARED RESOURCES</span><span>LESS WASTE</span></div></article>
+      <article class="log-card"><p class="eyebrow">RESCUE ACTIVITY</p><h2>Delivery log</h2><ul id="activityLog"><li class="empty-log">No pickups yet. Choose a mission to begin.</li></ul></article>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">The rescue van is ready. Select a pickup mission to begin.</p>
+  </main>
+  <footer><span>FOODBRIDGE · SAVE THE PLATE</span><span>Educational game prototype · Illustrative scenario</span></footer>
+  <script src="game.js"></script>
+  <script src="advanced.js"></script>
+</body>
+</html>
